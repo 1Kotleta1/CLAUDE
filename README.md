@@ -1,5 +1,7 @@
 # Набор скилов, плагинов и MCP для Claude Code
 
+![Схема набора для Claude Code. Лучше пишет код: Ponytail, Superpowers, Matt Pocock Skills, Graphify, ECC. Делает готовые вещи: документы Word, Excel, PowerPoint и PDF, frontend-design, webapp-testing, mcp-builder, skill-creator. Получает доступ: Context7, Playwright, Filesystem, GitHub, DBHub, Tavily.](assets/overview.png)
+
 12 плагинов ставятся несколькими командами. Репозиторий ничего не копирует: каждый плагин скачивается у своего автора.
 
 ## Быстрый старт
