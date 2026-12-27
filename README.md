@@ -1,8 +1,8 @@
 # Набор скилов, плагинов и MCP для Claude Code
 
-![Схема набора для Claude Code. Лучше пишет код: Ponytail, Superpowers, Matt Pocock Skills, Graphify, ECC. Делает готовые вещи: документы Word, Excel, PowerPoint и PDF, frontend-design, webapp-testing, mcp-builder, skill-creator. Получает доступ: Context7, Playwright, Filesystem, GitHub, DBHub, Tavily.](assets/overview.png)
+![Схема набора для Claude Code. Лучше пишет код: Ponytail, Superpowers, Matt Pocock Skills, Graphify, Context7. Делает готовые вещи: документы Word, Excel, PowerPoint и PDF, frontend-design, webapp-testing, mcp-builder, skill-creator. Получает доступ: Playwright, Filesystem, GitHub, DBHub, Tavily.](assets/overview.png)
 
-12 плагинов ставятся несколькими командами. Репозиторий ничего не копирует: каждый плагин скачивается у своего автора.
+11 плагинов ставятся двумя командами. Репозиторий ничего не копирует: каждый плагин скачивается у своего автора.
 
 ## Быстрый старт
 
@@ -15,11 +15,9 @@
 ```bash
 claude plugin marketplace add https://github.com/1Kotleta1/CLAUDE.git
 claude plugin install kit@kotleta
-claude plugin install ecc@kotleta
-claude plugin disable ecc@kotleta
 ```
 
-Затем откройте новую сессию Claude Code. ECC устанавливается, но остаётся выключенным: [почему так](#почему-ecc-выключен).
+Затем откройте новую сессию Claude Code.
 
 **Что нужно на компьютере:** Git, [Node.js 24+](https://nodejs.org) для MCP-серверов и хуков, [uv](https://docs.astral.sh/uv/getting-started/installation/) для Graphify.
 
@@ -33,7 +31,6 @@ claude plugin disable ecc@kotleta
 | **[Superpowers](https://github.com/obra/superpowers)** ![](https://img.shields.io/github/stars/obra/superpowers?style=flat&label=★) | Ведёт по этапам: обсуждение, план, реализация, проверка | **Высокая** для больших функций и рефакторинга | На мелких правках: лишние вопросы и этапы |
 | **[Matt Pocock Skills](https://github.com/mattpocock/skills)** ![](https://img.shields.io/github/stars/mattpocock/skills?style=flat&label=★) | 27 скилов: разбор требований, спецификации, TDD, поиск багов, ревью | **Высокая.** Хорошо вытаскивает из вас требования до начала работы | Часть скилов рассчитана на трекер задач и требует настройки в каждом проекте |
 | **[Graphify](https://github.com/Graphify-Labs/graphify)** ![](https://img.shields.io/github/stars/Graphify-Labs/graphify?style=flat&label=★) | Строит граф связей между кодом, документами и SQL | **Высокая на больших проектах.** Видно, что сломает изменение | На маленьких проектах. Ещё он добавляет около 0,7 с к каждому чтению файла, поиску и команде |
-| **[ECC](https://github.com/affaan-m/ECC)** ![](https://img.shields.io/github/stars/affaan-m/ECC?style=flat&label=★) | 329 скилов, 72 агента, 99 команд и хуки | **Точечная.** Полезен как библиотека под редкие языки и задачи | Как постоянно включённый плагин: [см. ниже](#почему-ecc-выключен) |
 
 ### Официальные скилы Anthropic
 
@@ -70,7 +67,7 @@ claude plugin disable ecc@kotleta
 
 В приложении Claude настройки плагина открываются из списка установленных плагинов, пункт **Configure options**.
 
-## Почему ECC выключен
+## Сколько контекста занимает
 
 Описания скилов загружаются в каждую сессию ещё до вашего первого сообщения. Оценка команды `claude plugin details`:
 
@@ -81,16 +78,7 @@ claude plugin disable ecc@kotleta
 | Superpowers | ~710 |
 | Скилы Anthropic (`office-dev-skills`) | ~1 040 |
 | Matt Pocock Skills | ~1 170 |
-| **ECC** | **~35 300** |
-
-На описания скилов Claude Code отводит [1% контекста](https://code.claude.com/docs/en/skills). Когда места не хватает, он отбрасывает часть описаний, и Claude хуже понимает, какой скил применить. То есть включённый ECC мешает работать остальным.
-
-Включайте его под конкретную задачу, а потом выключайте:
-
-```bash
-claude plugin enable ecc@kotleta
-claude plugin disable ecc@kotleta
-```
+| **Всего** | **~3 650** |
 
 ## Что попросить после установки
 
@@ -123,7 +111,6 @@ claude plugin disable graphify@kotleta
 
 ```bash
 claude plugin uninstall kit@kotleta --prune -y
-claude plugin uninstall ecc@kotleta
 ```
 
 ---
@@ -134,9 +121,9 @@ claude plugin uninstall ecc@kotleta
 
 1. **Проверь окружение.** Нужны `claude`, `git`, `node` 24+ и `uv`. Если `claude` нет в `PATH` (так бывает в приложении Claude), вызывай его через `"$CLAUDE_CODE_EXECPATH"` в Bash или `& $env:CLAUDE_CODE_EXECPATH` в PowerShell. Если не хватает `node` или `uv`, скажи, что без них не заработает, и предложи установить.
 2. **Проверь, что уже стоит:** `claude plugin list`. Если какой-то плагин уже установлен из другого маркетплейса, предупреди, что получится дубль, и спроси, какую копию оставить.
-3. **Предупреди пользователя:** это сторонние плагины, у Ponytail, Superpowers, Graphify и ECC есть хуки, то есть их команды запускаются автоматически. Если пользователь ещё не просил установку прямо, дождись согласия.
-4. **Установи** четырьмя командами из раздела «Быстрый старт». Если загрузка оборвалась, повтори ту же команду: уже скачанное не пострадает.
-5. **Проверь результат:** в `claude plugin list` у каждого плагина `@kotleta` должно быть `enabled`, у `ecc` — `disabled`. Не говори, что всё установлено, пока не увидел это сам.
+3. **Предупреди пользователя:** это сторонние плагины, у Ponytail, Superpowers и Graphify есть хуки, то есть их команды запускаются автоматически. Если пользователь ещё не просил установку прямо, дождись согласия.
+4. **Установи** двумя командами из раздела «Быстрый старт». Если загрузка оборвалась, повтори ту же команду: уже скачанное не пострадает.
+5. **Проверь результат:** в `claude plugin list` у каждого плагина `@kotleta` должно быть `enabled`. Не говори, что всё установлено, пока не увидел это сам.
 6. **Объясни пользу.** Дай короткую таблицу: инструмент, что делает простыми словами, насколько полезен именно этому пользователю. Опирайся на таблицы выше и на то, чем он занимается. Честно назови то, что ему вряд ли пригодится.
 7. **Скажи, что осталось сделать:** открыть новую сессию и при желании подключить GitHub, DBHub и Tavily. Не проси присылать токены и пароли в чат, направляй в форму настройки.
 

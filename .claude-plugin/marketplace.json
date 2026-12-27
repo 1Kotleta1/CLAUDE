@@ -10,7 +10,7 @@
     {
       "name": "kit",
       "source": "./plugins/kit",
-      "description": "Весь набор, кроме ecc, одной командой."
+      "description": "Весь набор одной командой."
     },
     {
       "name": "ponytail",
@@ -63,14 +63,6 @@
         "./skill-creator"
       ],
       "description": "Официальные скилы Anthropic: Excel, Word, PowerPoint, PDF, frontend-design, webapp-testing, mcp-builder, skill-creator."
-    },
-    {
-      "name": "ecc",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/affaan-m/ECC.git"
-      },
-      "description": "Everything Claude Code: сотни скилов, агенты, команды и хуки. Ставится отдельно от kit."
     },
     {
       "name": "context7",
