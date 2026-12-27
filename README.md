@@ -4,6 +4,48 @@
 
 11 плагинов ставятся двумя командами. Репозиторий ничего не копирует: каждый плагин скачивается у своего автора.
 
+## Содержание
+
+Нажмите на карточку: откроется страница с картинкой, где написано, для чего инструмент и как им пользоваться.
+
+<p align="center">
+<a href="#лучше-пишет-код"><img src="assets/cards/code.png" width="32%" alt="Лучше пишет код"></a>
+<a href="#делает-готовые-вещи"><img src="assets/cards/make.png" width="32%" alt="Делает готовые вещи"></a>
+<a href="#получает-доступ"><img src="assets/cards/out.png" width="32%" alt="Получает доступ"></a>
+</p>
+
+<p align="center">
+<a href="guide/ponytail.md"><img src="assets/cards/ponytail.png" width="32%" alt="Ponytail"></a>
+<a href="guide/documents.md"><img src="assets/cards/documents.png" width="32%" alt="Документы Word, Excel, PowerPoint, PDF"></a>
+<a href="guide/playwright.md"><img src="assets/cards/playwright.png" width="32%" alt="Playwright"></a>
+</p>
+
+<p align="center">
+<a href="guide/superpowers.md"><img src="assets/cards/superpowers.png" width="32%" alt="Superpowers"></a>
+<a href="guide/frontend-design.md"><img src="assets/cards/frontend-design.png" width="32%" alt="frontend-design"></a>
+<a href="guide/filesystem.md"><img src="assets/cards/filesystem.png" width="32%" alt="Filesystem"></a>
+</p>
+
+<p align="center">
+<a href="guide/matt-pocock.md"><img src="assets/cards/matt-pocock.png" width="32%" alt="Matt Pocock Skills"></a>
+<a href="guide/webapp-testing.md"><img src="assets/cards/webapp-testing.png" width="32%" alt="webapp-testing"></a>
+<a href="guide/github.md"><img src="assets/cards/github.png" width="32%" alt="GitHub"></a>
+</p>
+
+<p align="center">
+<a href="guide/graphify.md"><img src="assets/cards/graphify.png" width="32%" alt="Graphify"></a>
+<a href="guide/mcp-builder.md"><img src="assets/cards/mcp-builder.png" width="32%" alt="mcp-builder"></a>
+<a href="guide/dbhub.md"><img src="assets/cards/dbhub.png" width="32%" alt="DBHub"></a>
+</p>
+
+<p align="center">
+<a href="guide/context7.md"><img src="assets/cards/context7.png" width="32%" alt="Context7"></a>
+<a href="guide/skill-creator.md"><img src="assets/cards/skill-creator.png" width="32%" alt="skill-creator"></a>
+<a href="guide/tavily.md"><img src="assets/cards/tavily.png" width="32%" alt="Tavily"></a>
+</p>
+
+**На этой странице:** [Быстрый старт](#быстрый-старт) · [Что внутри и зачем](#что-внутри-и-зачем) · [Настройка доступов](#настройка-доступов) · [Сколько контекста занимает](#сколько-контекста-занимает) · [Что попросить](#что-попросить-после-установки) · [Обновление и удаление](#обновление-и-удаление) · [Инструкция для Claude](#инструкция-для-claude)
+
 ## Быстрый старт
 
 Отправьте Claude Code это сообщение:
@@ -23,37 +65,37 @@ claude plugin install kit@kotleta
 
 ## Что внутри и зачем
 
-### Как Claude пишет код
+### Лучше пишет код
 
 | Инструмент | Что делает | Реальная польза | Когда не поможет |
 |---|---|---|---|
-| **[Ponytail](https://github.com/DietrichGebert/ponytail)** ![](https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat&label=★) | Заставляет сначала искать готовое решение в проекте, а потом писать новое | **Высокая.** Меньше лишних классов, библиотек и абстракций. По тестам самого автора, кода меньше на 53% | Если вам нужна именно расширяемая архитектура на вырост |
-| **[Superpowers](https://github.com/obra/superpowers)** ![](https://img.shields.io/github/stars/obra/superpowers?style=flat&label=★) | Ведёт по этапам: обсуждение, план, реализация, проверка | **Высокая** для больших функций и рефакторинга | На мелких правках: лишние вопросы и этапы |
-| **[Matt Pocock Skills](https://github.com/mattpocock/skills)** ![](https://img.shields.io/github/stars/mattpocock/skills?style=flat&label=★) | 27 скилов: разбор требований, спецификации, TDD, поиск багов, ревью | **Высокая.** Хорошо вытаскивает из вас требования до начала работы | Часть скилов рассчитана на трекер задач и требует настройки в каждом проекте |
-| **[Graphify](https://github.com/Graphify-Labs/graphify)** ![](https://img.shields.io/github/stars/Graphify-Labs/graphify?style=flat&label=★) | Строит граф связей между кодом, документами и SQL | **Высокая на больших проектах.** Видно, что сломает изменение | На маленьких проектах. Ещё он добавляет около 0,7 с к каждому чтению файла, поиску и команде |
+| **[Ponytail](guide/ponytail.md)** | Сначала ищет готовое решение в проекте, потом пишет новое | **Высокая.** По тестам самого автора, кода меньше на 53% | Если нужна архитектура на вырост |
+| **[Superpowers](guide/superpowers.md)** | Ведёт по этапам: обсуждение, план, код, проверка | **Высокая** для больших задач | На мелких правках: лишние вопросы |
+| **[Matt Pocock Skills](guide/matt-pocock.md)** | 27 скилов: разбор идеи, описание задач, тесты, поиск багов, проверка кода | **Высокая.** Находит пробелы в идее до начала работы | Если задача уже чётко описана |
+| **[Graphify](guide/graphify.md)** | Строит карту связей между кодом, документами и SQL | **Высокая на больших проектах.** Видно, что сломает изменение | На маленьких проектах. Добавляет около 0,7 с к каждому чтению файла, поиску и команде |
+| **[Context7](guide/context7.md)** | Находит документацию библиотек нужной версии | **Высокая.** Меньше выдуманных и устаревших функций | Если вы не используете сторонние библиотеки |
 
-### Официальные скилы Anthropic
+### Делает готовые вещи
 
-Из [anthropics/skills](https://github.com/anthropics/skills) ![](https://img.shields.io/github/stars/anthropics/skills?style=flat&label=★) взяты восемь, они идут одним плагином `office-dev-skills`.
+Эти официальные скилы Anthropic ставятся одним плагином `office-dev-skills`.
 
-| Скил | Что делает | Реальная польза |
-|---|---|---|
-| **docx, xlsx, pptx, pdf** | Создают и правят Word, Excel, PowerPoint и PDF | **Высокая**, если вы работаете с документами |
-| **frontend-design** | Помогает делать интерфейсы, не похожие на типовую «работу нейросети» | **Высокая** для сайтов и приложений |
-| **webapp-testing** | Проверяет веб-приложение в браузере через скрипты на Python | **Средняя**, частично повторяет Playwright |
-| **mcp-builder** | Помогает писать свои MCP-серверы | **Высокая**, но только если вы их пишете |
-| **skill-creator** | Создаёт и тестирует ваши собственные скилы | **Высокая**, если вы повторяете одни и те же задачи |
-
-### MCP-серверы: доступ наружу
-
-| Сервер | Что даёт Claude | Реальная польза | Что настроить |
+| Инструмент | Что делает | Реальная польза | Когда не поможет |
 |---|---|---|---|
-| **[Context7](https://github.com/upstash/context7)** | Документацию библиотек нужной версии | **Высокая.** Меньше выдуманных и устаревших функций | Ничего |
-| **[Playwright](https://github.com/microsoft/playwright-mcp)** | Настоящий браузер: клики, формы, снимки экрана | **Высокая** для веб-разработки | Ничего |
-| **[GitHub](https://github.com/github/github-mcp-server)** | Репозитории, issues и pull requests | **Высокая**, если вы работаете через GitHub | Токен |
-| **[DBHub](https://github.com/bytebase/dbhub)** | Запросы к PostgreSQL, MySQL, SQLite и другим базам, только на чтение | **Высокая** для проектов с базой | Строка подключения |
-| **[Tavily](https://github.com/tavily-ai/tavily-mcp)** | Поиск в интернете и сбор данных с сайтов | **Средняя.** В Claude Code уже есть свой поиск, Tavily нужен для глубоких исследований | Вход в аккаунт |
-| **[Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)** | Работу с файлами в папке проекта | **Низкая в Claude Code:** он и так умеет читать и править файлы | Ничего |
+| **[Word, Excel, PowerPoint, PDF](guide/documents.md)** | Создаёт и правит документы | **Высокая**, если вы работаете с документами | В аккаунте Claude такие скилы могут быть уже включены |
+| **[frontend-design](guide/frontend-design.md)** | Делает интерфейсы, не похожие на типовой шаблон | **Высокая** для сайтов и приложений | Если дизайн уже готов |
+| **[webapp-testing](guide/webapp-testing.md)** | Проверяет веб-приложение скриптами на Python | **Средняя**, частично повторяет Playwright | Для разовой проверки |
+| **[mcp-builder](guide/mcp-builder.md)** | Помогает подключить Claude к вашему сервису | **Высокая**, но только если вы пишете такие подключения | Если готовый сервер уже есть |
+| **[skill-creator](guide/skill-creator.md)** | Превращает ваши частые задачи в скилы | **Высокая**, если задачи повторяются | Для разовых задач |
+
+### Получает доступ
+
+| Инструмент | Что даёт Claude | Реальная польза | Что настроить |
+|---|---|---|---|
+| **[Playwright](guide/playwright.md)** | Настоящий браузер: клики, формы, снимки экрана | **Высокая** для веб-разработки | Ничего |
+| **[Filesystem](guide/filesystem.md)** | Файлы в папке проекта | **Низкая в Claude Code:** он и так умеет работать с файлами | Ничего |
+| **[GitHub](guide/github.md)** | Репозитории, задачи и pull requests | **Высокая**, если вы работаете через GitHub | Токен |
+| **[DBHub](guide/dbhub.md)** | Данные из PostgreSQL, MySQL, SQLite и других баз, только чтение | **Высокая** для проектов с базой | Строка подключения |
+| **[Tavily](guide/tavily.md)** | Глубокий поиск в интернете с источниками | **Средняя.** В Claude Code уже есть свой поиск | Вход в аккаунт |
 
 ## Настройка доступов
 
@@ -124,7 +166,7 @@ claude plugin uninstall kit@kotleta --prune -y
 3. **Предупреди пользователя:** это сторонние плагины, у Ponytail, Superpowers и Graphify есть хуки, то есть их команды запускаются автоматически. Если пользователь ещё не просил установку прямо, дождись согласия.
 4. **Установи** двумя командами из раздела «Быстрый старт». Если загрузка оборвалась, повтори ту же команду: уже скачанное не пострадает.
 5. **Проверь результат:** в `claude plugin list` у каждого плагина `@kotleta` должно быть `enabled`. Не говори, что всё установлено, пока не увидел это сам.
-6. **Объясни пользу.** Дай короткую таблицу: инструмент, что делает простыми словами, насколько полезен именно этому пользователю. Опирайся на таблицы выше и на то, чем он занимается. Честно назови то, что ему вряд ли пригодится.
+6. **Объясни пользу.** Дай короткую таблицу: инструмент, что делает простыми словами, насколько полезен именно этому пользователю. Опирайся на таблицы выше, на страницы из папки `guide/` и на то, чем он занимается. Дай ссылки на страницы самых полезных инструментов. Честно назови то, что ему вряд ли пригодится.
 7. **Скажи, что осталось сделать:** открыть новую сессию и при желании подключить GitHub, DBHub и Tavily. Не проси присылать токены и пароли в чат, направляй в форму настройки.
 
 Если ты работаешь в обычном чате claude.ai и не можешь выполнять команды, расскажи о наборе и дай пользователю команды из «Быстрого старта» для Claude Code.
