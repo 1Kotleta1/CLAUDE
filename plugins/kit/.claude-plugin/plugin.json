@@ -1,0 +1,20 @@
+{
+  "name": "kit",
+  "description": "Весь набор, кроме ecc, одной командой.",
+  "author": {
+    "name": "1Kotleta1"
+  },
+  "dependencies": [
+    "ponytail",
+    "mattpocock-skills",
+    "superpowers",
+    "graphify",
+    "office-dev-skills",
+    "context7",
+    "dbhub",
+    "github",
+    "filesystem",
+    "playwright",
+    "tavily"
+  ]
+}

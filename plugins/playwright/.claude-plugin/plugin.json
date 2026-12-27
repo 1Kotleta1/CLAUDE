@@ -1,0 +1,16 @@
+{
+  "name": "playwright",
+  "description": "MCP: Claude управляет настоящим браузером.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    }
+  },
+  "author": {
+    "name": "1Kotleta1"
+  }
+}

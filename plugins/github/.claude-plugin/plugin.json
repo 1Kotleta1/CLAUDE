@@ -1,0 +1,25 @@
+{
+  "name": "github",
+  "description": "MCP: репозитории, issues и PR на GitHub. Нужен токен.",
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${user_config.token}"
+      }
+    }
+  },
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "GitHub token",
+      "description": "Fine-grained personal access token: https://github.com/settings/personal-access-tokens",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "author": {
+    "name": "1Kotleta1"
+  }
+}

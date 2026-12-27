@@ -1,0 +1,17 @@
+{
+  "name": "filesystem",
+  "description": "MCP: операции с файлами внутри папки проекта.",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${CLAUDE_PROJECT_DIR}"
+      ]
+    }
+  },
+  "author": {
+    "name": "1Kotleta1"
+  }
+}

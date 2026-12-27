@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "kotleta",
+  "owner": {
+    "name": "1Kotleta1",
+    "url": "https://github.com/1Kotleta1"
+  },
+  "description": "Скилы, плагины и MCP-серверы для Claude Code одной командой.",
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./plugins/kit",
+      "description": "Весь набор, кроме ecc, одной командой."
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/DietrichGebert/ponytail.git"
+      },
+      "description": "Минимум кода: сначала то, что уже есть в проекте, и только потом новое."
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "description": "Инженерные скилы Matt Pocock: требования, спецификации, TDD, отладка, ревью."
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "description": "Процесс для больших задач: обсуждение, план, реализация, проверка."
+    },
+    {
+      "name": "graphify",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Graphify-Labs/graphify.git"
+      },
+      "description": "Граф связей проекта: код, документация, SQL. Нужен uv."
+    },
+    {
+      "name": "office-dev-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills"
+      },
+      "strict": false,
+      "skills": [
+        "./xlsx",
+        "./docx",
+        "./pptx",
+        "./pdf",
+        "./frontend-design",
+        "./webapp-testing",
+        "./mcp-builder",
+        "./skill-creator"
+      ],
+      "description": "Официальные скилы Anthropic: Excel, Word, PowerPoint, PDF, frontend-design, webapp-testing, mcp-builder, skill-creator."
+    },
+    {
+      "name": "ecc",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/affaan-m/ECC.git"
+      },
+      "description": "Everything Claude Code: сотни скилов, агенты, команды и хуки. Ставится отдельно от kit."
+    },
+    {
+      "name": "context7",
+      "source": "./plugins/context7",
+      "description": "MCP: свежая документация библиотек нужной версии. Работает без ключа."
+    },
+    {
+      "name": "dbhub",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/bytebase/dbhub.git",
+        "path": "plugin"
+      },
+      "description": "MCP: SQL-базы только на чтение. Нужна строка подключения."
+    },
+    {
+      "name": "github",
+      "source": "./plugins/github",
+      "description": "MCP: репозитории, issues и PR на GitHub. Нужен токен."
+    },
+    {
+      "name": "filesystem",
+      "source": "./plugins/filesystem",
+      "description": "MCP: операции с файлами внутри папки проекта."
+    },
+    {
+      "name": "playwright",
+      "source": "./plugins/playwright",
+      "description": "MCP: Claude управляет настоящим браузером."
+    },
+    {
+      "name": "tavily",
+      "source": "./plugins/tavily",
+      "description": "MCP: поиск и исследования в интернете. Нужен вход в Tavily."
+    }
+  ]
+}
